@@ -2,49 +2,53 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Happy Raksha Bandhan!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raksha Bandhan Surprise</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
     <style>
-        body { margin: 0; background: #ffeef2; font-family: 'Arial', sans-serif; text-align: center; overflow-x: hidden; }
-        .container { padding: 50px; }
-        h1 { color: #d63384; }
-        .heart { position: absolute; color: #ff4d6d; font-size: 20px; animation: float 4s linear infinite; }
-        @keyframes float { 0% { transform: translateY(100vh); opacity: 1; } 100% { transform: translateY(-10vh); opacity: 0; } }
-        .quote-box { background: white; padding: 20px; border-radius: 15px; margin: 20px auto; width: 80%; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
-        button { padding: 10px 20px; font-size: 16px; cursor: pointer; background: #ff4d6d; color: white; border: none; border-radius: 5px; }
+        body { margin: 0; background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); font-family: 'Poppins', sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; text-align: center; }
+        .card { background: white; padding: 40px; border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); width: 90%; max-width: 450px; z-index: 10; }
+        h1 { font-family: 'Dancing Script', cursive; color: #d63384; font-size: 3rem; }
+        .quote { font-style: italic; color: #555; margin: 20px 0; min-height: 60px; }
+        button { background: #d63384; color: white; border: none; padding: 15px 30px; border-radius: 50px; font-weight: bold; cursor: pointer; transition: 0.3s; margin: 10px; box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3); }
+        button:hover { transform: translateY(-5px); background: #b82563; }
+        .heart { position: absolute; font-size: 24px; animation: floatUp 5s linear infinite; pointer-events: none; }
+        @keyframes floatUp { 0% { transform: translateY(100vh); opacity: 1; } 100% { transform: translateY(-10vh); opacity: 0; } }
     </style>
 </head>
 <body>
 
-<div class="container">
+<div class="card">
     <h1>Happy Raksha Bandhan! 💖</h1>
-    <div class="quote-box" id="quote">"Our bond is like a superhero duo: I provide the chaos, and you provide the solution!"</div>
-    <button onclick="changeQuote()">Next Funny Quote</button>
-
-    <div class="quote-box">
-        <h3>Game: How well do you know me?</h3>
-        <p id="game-text">Is my favorite food pizza?</p>
-        <button onclick="check(true)">Yes</button>
-        <button onclick="check(false)">No</button>
-    </div>
+    <p id="quote" class="quote">"Thanks for being the best sibling I could ask for (even when you're annoying)!"</p>
+    <button onclick="revealGift()">🎁 Reveal My Surprise</button>
+    <br>
+    <button onclick="changeQuote()" style="background:#5a5a5a;">New Quote</button>
 </div>
 
 <script>
-    // Floating Hearts
-    setInterval(() => {
-        let heart = document.createElement('div');
-        heart.innerHTML = '❤️';
-        heart.className = 'heart';
-        heart.style.left = Math.random() * 100 + 'vw';
-        document.body.appendChild(heart);
-        setTimeout(() => heart.remove(), 4000);
-    }, 500);
+    // Confetti Effect
+    function revealGift() {
+        confetti({ particleCount: 200, spread: 70, origin: { y: 0.6 } });
+        alert("Surprise! You are the best sister in the world! 🌟");
+    }
 
-    // Quotes
-    const quotes = ["I'm only nice to you because mom told me to.", "You're lucky to have a sibling as cool as me.", "I promise to protect you... mostly from your own bad decisions."];
+    // Dynamic Quotes
+    const quotes = ["I'm only nice to you because mom told me to.", "You're lucky to have a sibling as cool as me.", "We are like Tom & Jerry – fighting, but incomplete without each other.", "Thanks for always taking the blame for me!"];
     function changeQuote() { document.getElementById('quote').innerText = quotes[Math.floor(Math.random() * quotes.length)]; }
 
-    // Simple Game
-    function check(ans) { alert(ans ? "Correct! You know me too well! 🧠" : "Wrong! Time to learn more about your favorite sibling. 😉"); }
+    // Floating Hearts
+    function createHeart() {
+        const h = document.createElement('div');
+        h.innerHTML = '❤️';
+        h.className = 'heart';
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6000);
+    }
+    setInterval(createHeart, 800);
 </script>
 
 </body>
